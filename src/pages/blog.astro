@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Blog - Bicylium">
+  <section class="blog-page">
+    <div class="container">
+      <header class="blog-header">
+        <h1 class="t-page" data-i18n="blog.title">Blog</h1>
+      </header>
+
+      <div class="blog-grid" id="blog-grid">
+        <p class="t-body blog-status" id="blog-status" data-i18n="blog.loading">İçerikler yükleniyor...</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .blog-page {
+    padding: 56px 0 80px;
+  }
+
+  .blog-header {
+    margin-bottom: 40px;
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .blog-status {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--color-text-muted);
+    padding: 40px 0;
+  }
+
+  :global(.blog-card) {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-white);
+    transition: transform var(--transition), border-color var(--transition);
+  }
+
+  :global(.blog-card:hover) {
+    transform: translateY(-2px);
+    border-color: var(--color-black);
+  }
+
+  :global(.blog-card-media) {
+    aspect-ratio: 16 / 10;
+    background-color: var(--color-light-grey);
+    background-size: cover;
+    background-position: center;
+  }
+
+  :global(.blog-card-body) {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  :global(.blog-card-meta) {
+    color: var(--color-text-muted);
+  }
+
+  :global(.blog-card-summary) {
+    color: var(--color-text-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  @media (max-width: 960px) {
+    .blog-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .blog-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  import { contentfulClient, hasContentfulConfig } from '../lib/contentful';
+  import { getCurrentLang, t } from '../scripts/i18n';
+
+  const grid = document.getElementById('blog-grid');
+
+  function escapeHtml(str: string): string {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  async function loadPosts() {
+    if (!grid) return;
+
+    if (!hasContentfulConfig || !contentfulClient) {
+      grid.innerHTML = `<p class="t-body blog-status">${escapeHtml(t('blog.noContent'))}</p>`;
+      return;
+    }
+
+    try {
+      const response = await contentfulClient.getEntries({ content_type: 'blogPost' });
+      const posts = response.items;
+
+      if (!posts.length) {
+        grid.innerHTML = `<p class="t-body blog-status">${escapeHtml(t('blog.noContent'))}</p>`;
+        return;
+      }
+
+      const lang = getCurrentLang();
+      const locale = lang === 'en' ? 'en-US' : 'tr-TR';
+
+      grid.innerHTML = posts
+        .map((post) => {
+          const fields = post.fields as Record<string, any>;
+          const title = escapeHtml(String(fields.baslik || ''));
+          const summary = escapeHtml(String(fields.ozet || ''));
+          const imageUrl = fields.goruntu?.fields?.file?.url ? `https:${fields.goruntu.fields.file.url}`.replace('https:https:', 'https:') : '';
+          const author = escapeHtml(String(fields.yazar?.fields?.isim || 'Bicylium'));
+          const date = new Date(post.sys.createdAt).toLocaleDateString(locale, {
+            day: '2-digit',
+            month: '2-digit',
+            year: '2-digit',
+          });
+          const metaText = lang === 'en' ? `${date} • ${author}` : `${date} • ${author}`;
+
+          return `
+            <a href="/blog/${encodeURIComponent(post.sys.id)}" class="blog-card">
+              <div class="blog-card-media" ${imageUrl ? `style="background-image: url('${escapeHtml(imageUrl)}');"` : ''}></div>
+              <div class="blog-card-body">
+                <div><span class="tag tag-light-green">${escapeHtml(t('blog.article'))}</span></div>
+                <p class="t-body-small blog-card-meta">${escapeHtml(metaText)}</p>
+                <h2 class="t-heading">${title}</h2>
+                <p class="t-body-small blog-card-summary">${summary}</p>
+              </div>
+            </a>
+          `;
+        })
+        .join('');
+    } catch (err) {
+      console.error('Blog yüklenirken hata:', err);
+      grid.innerHTML = `<p class="t-body blog-status">${escapeHtml(t('blog.noContent'))}</p>`;
+    }
+  }
+
+  loadPosts();
+  window.addEventListener('bicylium:langchange', loadPosts);
+</script>

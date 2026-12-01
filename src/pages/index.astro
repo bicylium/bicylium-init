@@ -1,0 +1,449 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+---
+
+<BaseLayout title="Bicylium - Türkiye'nin Bisiklet Platformu">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg" style="background-image: url('/img/IMG_8399.JPG');"></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <h1 class="t-zen hero-title" data-i18n="home.heroTitle">KABILEYE KATIL</h1>
+      <p class="t-body-strong hero-subtitle" data-i18n="home.heroSubtitle">
+        Bisiklet kültürünün dijital yurdunu birlikte kuralım.
+      </p>
+      <p class="t-body hero-desc" data-i18n="home.heroDesc1">
+        Bağımsız bisiklet mağazaları, ustalar ve bisikletliler için ortak bir yapı tasarlıyoruz. Bu yapının nasıl
+        işleyeceğini, bisiklet dünyasının içindeki insanlarla birlikte öğrenmek istiyoruz.
+      </p>
+      <div class="hero-actions">
+        <a href="/is-birligi" class="btn btn-light-green" data-i18n="home.heroBtnShops">Mağazalar İçin</a>
+        <a href="/dayanisma" class="btn btn-outline-light" data-i18n="home.heroBtnUsers">Bisiklet Kullanıcıları İçin</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Neden Bicylium? & Accordion -->
+  <section class="why-section">
+    <div class="container why-grid">
+      <div class="why-left">
+        <h2 class="t-page-serif why-title" data-i18n="home.whyTitle">Neden Bicylium?</h2>
+        <p class="t-body why-text" data-i18n="home.whyP1">
+          Bisiklet dünyası; ustaların bilgisi, bağımsız mağazaların emeği ve bisikletlilerin kurduğu ilişkilerle
+          yaşıyor. Biz bu değerlerin dijital dünyada da karşılık bulmasını istiyoruz.
+        </p>
+        <p class="t-body why-text" data-i18n="home.whyP2">
+          Bicylium’u; şeffaflığı, adil ticareti ve birlikte gelişmeyi esas alan bir yapı olarak tasarlıyoruz. Amacımız
+          bisiklet sektörünün yerel gücünü tek bir merkeze bağlamak değil, onu görünür ve erişilebilir kılmak.
+        </p>
+        <div class="why-action">
+          <a href="/hakkinda" class="btn btn-outline" data-i18n="home.whyBtn">Hikayemiz</a>
+        </div>
+      </div>
+
+      <div class="why-right">
+        <div class="what-is-block">
+          <h3 class="t-body-strong" data-i18n="home.whatIsTitle">Bicylium Nedir?</h3>
+          <p class="t-body" data-i18n="home.whatIsDesc">
+            Bicylium, Türkiye’deki bağımsız bisiklet mağazalarını ve ustaları bisiklet kullanıcılarıyla buluşturmayı
+            amaçlayan bir platform girişimidir. Ürün ve hizmetlerde satıcıdan platform komisyonu almamak temel
+            ilkemizdir. Platformu, onu kullanacak insanlarla birlikte geliştirmek istiyoruz.
+          </p>
+        </div>
+
+        <div class="accordion" id="home-accordion">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span class="t-body-strong" data-i18n="home.acc1Title">Adil Bir Alternatif</span>
+              <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="18 15 12 9 6 15"></polyline>
+              </svg>
+            </button>
+            <div class="accordion-panel" hidden>
+              <p class="t-body" data-i18n="home.acc1Body">
+                Platformu kurmak veya sürdürmek, onu kullananlar üzerinde sınırsız otorite kurma hakkı vermez.
+                Bicylium’da bağımsızlığı, şeffaflığı ve ortak faydayı gözeten bir işleyiş hedefliyoruz. Önemli
+                kararların nasıl alınacağını paydaşlarla birlikte tasarlamak istiyoruz.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span class="t-body-strong" data-i18n="home.acc2Title">Paydaşlık İlkesi</span>
+              <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="18 15 12 9 6 15"></polyline>
+              </svg>
+            </button>
+            <div class="accordion-panel" hidden>
+              <p class="t-body" data-i18n="home.acc2Body">
+                Ustalar, mağazalar ve bisikletliler bu dünyanın yalnızca müşterileri değil; bilgi, emek ve
+                deneyimleriyle değer üreten katılımcılarıdır. Bu nedenle fikirlerinin platformun gelişiminde karşılık
+                bulmasını önemsiyoruz.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false">
+              <span class="t-body-strong" data-i18n="home.acc3Title">Neden Şimdi?</span>
+              <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="18 15 12 9 6 15"></polyline>
+              </svg>
+            </button>
+            <div class="accordion-panel" hidden>
+              <p class="t-body" data-i18n="home.acc3Body">
+                Bisiklet dünyasının uzmanlığı büyük ölçüde yerel dükkânlarda ve ustaların deneyiminde yaşıyor. Bu
+                birikimi daha görünür kılacak, bisikletlileri doğru bilgi ve yerel işletmelerle buluşturacak bir dijital
+                yapıya ihtiyaç olup olmadığını birlikte araştırmak istiyoruz.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Orange CTA Banner -->
+  <CtaBanner
+    variant="orange"
+    fullBleed={true}
+    title="Desteğiniz Değere Dönüşüyor"
+    titleI18n="home.ctaTitle"
+    description="Bicylium’da adil ticareti ve dayanışmayı nasıl birlikte büyütebileceğimizi keşfet. Nasıl katkı sağladığınızı öğrenin."
+    descriptionI18n="home.ctaDesc"
+    buttonText="Keşfet →"
+    buttonI18n="home.ctaBtn"
+    buttonHref="/dayanisma"
+  />
+
+  <!-- 3 Value Cards -->
+  <section class="values-section">
+    <div class="container values-grid">
+      <article class="value-card">
+        <div class="value-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+          </svg>
+        </div>
+        <div class="value-body">
+          <h3 class="t-heading value-title" data-i18n="home.card1Title">Ustalık</h3>
+          <p class="t-body-small value-desc" data-i18n="home.card1Desc">
+            Bisikletin bilgisini ve bu bilgiyi taşıyan insanları görünür kılmak istiyoruz.
+          </p>
+        </div>
+      </article>
+
+      <article class="value-card">
+        <div class="value-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+        </div>
+        <div class="value-body">
+          <h3 class="t-heading value-title" data-i18n="home.card2Title">Bağımsızlık</h3>
+          <p class="t-body-small value-desc" data-i18n="home.card2Desc">
+            Mağazaların kimliğini ve kendi müşterileriyle ilişkisini koruyan bir yapı hedefliyoruz.
+          </p>
+        </div>
+      </article>
+
+      <article class="value-card">
+        <div class="value-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+            <line x1="12" y1="22.08" x2="12" y2="12" />
+          </svg>
+        </div>
+        <div class="value-body">
+          <h3 class="t-heading value-title" data-i18n="home.card3Title">Şeffaflık</h3>
+          <p class="t-body-small value-desc" data-i18n="home.card3Desc">
+            İlkelerimizi, üzerinde çalıştığımız koşulları ve açık soruları anlaşılır biçimde paylaşmak istiyoruz.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    background-color: var(--color-black);
+    color: var(--color-white);
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 62%;
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    z-index: 0;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #000000 0%, #000000 36%, rgba(0, 0, 0, 0.72) 48%, rgba(0, 0, 0, 0) 62%);
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .hero-title {
+    color: var(--color-white);
+    margin-bottom: 14px;
+  }
+
+  .hero-subtitle {
+    color: var(--color-white);
+    margin-bottom: 6px;
+    max-width: 520px;
+  }
+
+  .hero-desc {
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 520px;
+    margin-bottom: 28px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  /* Why Bicylium & Accordion */
+  .why-section {
+    padding: 72px 0;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .why-title {
+    margin-bottom: 20px;
+  }
+
+  .why-text {
+    margin-bottom: 16px;
+    color: var(--color-black);
+  }
+
+  .why-action {
+    margin-top: 24px;
+  }
+
+  .what-is-block {
+    margin-bottom: 28px;
+  }
+
+  .what-is-block h3 {
+    margin-bottom: 8px;
+  }
+
+  .accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .accordion-item {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-none);
+    background-color: var(--color-white);
+    overflow: hidden;
+  }
+
+  .accordion-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    background: transparent;
+    border: none;
+    text-align: left;
+    color: var(--color-black);
+  }
+
+  .accordion-trigger:hover {
+    background-color: var(--color-light-grey);
+  }
+
+  .accordion-chevron {
+    flex-shrink: 0;
+    transition: transform var(--transition);
+    transform: rotate(180deg);
+  }
+
+  .accordion-item.is-open .accordion-chevron {
+    transform: rotate(0deg);
+  }
+
+  .accordion-panel {
+    padding: 0 20px 18px;
+  }
+
+  .accordion-panel[hidden] {
+    display: none;
+  }
+
+  /* Dark Newsletter */
+  .newsletter-section {
+    background-color: var(--color-surface-dark);
+    color: var(--color-white);
+    padding: 56px 0;
+  }
+
+  .newsletter-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .newsletter-title {
+    color: var(--color-white);
+    margin-bottom: 6px;
+  }
+
+  .newsletter-desc {
+    color: var(--color-dark-grey);
+    margin-bottom: 24px;
+  }
+
+  .newsletter-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 380px;
+  }
+
+  .newsletter-input {
+    flex: 1;
+    height: 40px;
+    padding: 0 14px;
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-white);
+    color: var(--color-black);
+  }
+
+  .newsletter-btn {
+    height: 40px;
+  }
+
+  .newsletter-status {
+    margin-top: 12px;
+    min-height: 20px;
+    color: var(--color-light-green);
+  }
+
+  .newsletter-status.is-error {
+    color: var(--color-orange);
+  }
+
+  /* Value Cards */
+  .values-section {
+    padding: 64px 0;
+    background-color: var(--color-white);
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .value-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .value-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--color-black);
+  }
+
+  .value-title {
+    margin-bottom: 8px;
+  }
+
+  .value-desc {
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 900px) {
+    .why-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .values-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .hero-bg {
+      width: 100%;
+    }
+
+    .hero-overlay {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.9) 100%);
+    }
+
+    .newsletter-form {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+</style>
+
+<script>
+  // Accordion
+  document.querySelectorAll<HTMLButtonElement>('#home-accordion .accordion-trigger').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest('.accordion-item');
+      const panel = item?.querySelector<HTMLElement>('.accordion-panel');
+      if (!item || !panel) return;
+
+      const isOpen = item.classList.toggle('is-open');
+      trigger.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen) {
+        panel.removeAttribute('hidden');
+      } else {
+        panel.setAttribute('hidden', '');
+      }
+    });
+  });
+</script>
