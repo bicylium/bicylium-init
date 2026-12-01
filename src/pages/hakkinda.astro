@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+---
+
+<BaseLayout title="Hakkında - Bicylium">
+  <article class="editorial-page">
+    <div class="container editorial-container">
+      <header class="editorial-header">
+        <h1 class="t-page" data-i18n="about.title">İşimiz Dünya’yı İyileştirmek</h1>
+        <p class="t-subtitle editorial-subtitle" data-i18n="about.subtitle">Bir yaşam modeli oluşturuyoruz</p>
+      </header>
+
+      <div class="editorial-body">
+        <p class="t-body" data-i18n="about.p1">
+          Bicylium, Türkiye’deki bağımsız bisiklet mağazalarını ve ustaları bisiklet kullanıcılarıyla buluşturacak
+          dijital bir ekosistem kurma girişimidir. Bisiklet kültürünü ve ustalığı merkeze alarak, alışverişin ötesine
+          geçen bir ilişki ve bilgi alanı oluşturmayı amaçlıyoruz. Bizim için iyi bir deneyim, yalnızca bir ürünü sepete
+          eklemekten ibaret değil. Doğru bilgiye ulaşmak, bir ustanın deneyimine güvenmek ve yerel bir dükkânla ilişki
+          kurmak da bu deneyimin parçası. Bicylium’un, farklı mağazaların kendi kimliklerini koruduğu ortak bir altyapı
+          olmasını istiyoruz.
+        </p>
+
+        <p class="t-body" data-i18n="about.p2">
+          Tekelleşmek yerine katılımı; yanıltıcı ve yalnızca satışa odaklanan bir anlayış yerine ustalığı, şeffaflığı ve
+          değer üretimini seçiyoruz. Kooperatifleşme, yerel üretim ve istihdam uzun vadeli yönümüzün parçaları. Bugün
+          ise bu yönün nasıl hayat bulacağını araştırıyor ve toplulukla birlikte öğreniyoruz.
+        </p>
+
+        <blockquote class="t-body-emphasis editorial-quote" data-i18n="about.quote">
+          Bicylium adını iki dünyanın buluşmasından alır: bisiklet ve miselyum. Biri bizi hareketle çevremize bağlar;
+          diğeri, görünmeyen ilişkilerin nasıl bir yaşam ağı oluşturabileceğini hatırlatır. Biz de merakımızı taze
+          tutarak, öğrenerek ve birbirimizden beslenerek gelişmek istiyoruz.
+        </blockquote>
+
+        <section class="editorial-section">
+          <h2 class="t-heading editorial-section-title" data-i18n="about.section2Title">
+            Parçalı Ekosistemi Birleştiren Doğal Yapı
+          </h2>
+          <p class="t-subheading editorial-section-sub" data-i18n="about.section2Subtitle">
+            Bağımsızlığı koruyan ortak bir dijital yapı nasıl mümkün olur?
+          </p>
+          <p class="t-body" data-i18n="about.section2Body">
+            Bisiklet dünyası küçük dükkânlardan, bağımsız ustalardan, üreticilerden, topluluklardan ve birbirinden farklı
+            deneyimlerden oluşuyor. Bu çeşitliliğin dijital karşılığının tek bir merkezi mağaza olmasını istemiyoruz.
+            Ortak altyapı, bu farklılıkları silmeden insanlar arasında bağ kurabilmeli. Ustalık, bilgi ve güven bu
+            yapının temelidir. Bicylium’un bir ustanın bilgisini, bir mağazanın ürünlerini ve bir topluluğun deneyimini
+            daha görünür kılan ortak bir hafıza gibi çalışmasını hedefliyoruz. Mağazaların tek başlarına kurmakta
+            zorlanabileceği araçların hangilerine gerçekten ihtiyaç olduğunu da birlikte araştırıyoruz. Katılımcıların
+            hizmet kalitesine ve ortak kurallara ilişkin fikirlerinin dikkate alındığı bir işleyiş istiyoruz.
+            Standartların ve kararların nasıl belirleneceği henüz kesinleşmiş değil; bu yapıyı ustalar, kullanıcılar ve
+            uzmanlarla geliştirmek istiyoruz.
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <CtaBanner
+      variant="orange"
+      pretitle="Bisiklet Kullanıcıları İçin"
+      pretitleI18n="about.ctaPretitle"
+      title="Dayanışma Ekonomisi"
+      titleI18n="about.ctaTitle"
+      description="Siz bisiklet kullanıcılarının her alışverişte bu döngüye nasıl katkı sağladığını öğrenin. Bicylium’un şeffaf yapısı, adil gelir modeli ve ekonomik programı hakkında bilgi alın."
+      descriptionI18n="about.ctaDesc"
+      buttonText="Keşfet →"
+      buttonI18n="about.ctaBtn"
+      buttonHref="/dayanisma"
+      imageSrc="/img/IMG_8340.JPG"
+      imageAlt="Bisiklet tekerleği ve atölye ekipmanları"
+    />
+  </article>
+</BaseLayout>
+
+<style>
+  .editorial-page {
+    padding: 56px 0 32px;
+  }
+
+  .editorial-container {
+    max-width: 920px;
+  }
+
+  .editorial-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .editorial-subtitle {
+    color: var(--color-text-muted);
+    margin-top: 8px;
+  }
+
+  .editorial-body {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .editorial-quote {
+    text-align: center;
+    max-width: 700px;
+    margin: 16px auto;
+    color: var(--color-black);
+  }
+
+  .editorial-section {
+    margin-top: 12px;
+  }
+
+  .editorial-section-title {
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .editorial-section-sub {
+    text-align: center;
+    color: var(--color-text-muted);
+    margin-bottom: 24px;
+  }
+</style>

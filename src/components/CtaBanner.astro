@@ -1,0 +1,204 @@
+---
+interface Props {
+  variant?: 'orange' | 'light-green';
+  pretitle?: string;
+  pretitleI18n?: string;
+  title: string;
+  titleI18n?: string;
+  description: string;
+  descriptionI18n?: string;
+  buttonText: string;
+  buttonI18n?: string;
+  buttonHref: string;
+  external?: boolean;
+  imageSrc?: string;
+  imageAlt?: string;
+  fullBleed?: boolean;
+}
+
+const {
+  variant = 'orange',
+  pretitle,
+  pretitleI18n,
+  title,
+  titleI18n,
+  description,
+  descriptionI18n,
+  buttonText,
+  buttonI18n,
+  buttonHref,
+  external = false,
+  imageSrc,
+  imageAlt = '',
+  fullBleed = false,
+} = Astro.props;
+---
+
+<section class={`cta-wrapper ${fullBleed ? 'cta-full-bleed' : 'container'}`}>
+  <div class={`cta-box cta-${variant} ${imageSrc ? 'cta-with-image' : ''} ${fullBleed ? 'cta-full-inner' : ''}`}>
+    <div class={fullBleed ? 'container cta-row' : 'cta-content'}>
+      <div class="cta-texts">
+        {pretitle && <p class="t-body-small cta-pretitle" data-i18n={pretitleI18n}>{pretitle}</p>}
+        <h2 class="t-subtitle-mono cta-title" data-i18n={titleI18n}>{title}</h2>
+        <p class="t-body-small cta-desc" data-i18n={descriptionI18n}>{description}</p>
+        {
+          imageSrc && (
+            <div class="cta-btn-inline">
+              <a
+                href={buttonHref}
+                class="btn btn-primary"
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noreferrer' : undefined}
+                data-i18n={buttonI18n}
+              >
+                {buttonText}
+              </a>
+            </div>
+          )
+        }
+      </div>
+
+      {
+        !imageSrc && (
+          <div class="cta-action">
+            <a
+              href={buttonHref}
+              class="btn btn-primary"
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noreferrer' : undefined}
+              data-i18n={buttonI18n}
+            >
+              {buttonText}
+            </a>
+          </div>
+        )
+      }
+    </div>
+
+    {
+      imageSrc && (
+        <div class="cta-media">
+          <img src={imageSrc} alt={imageAlt} loading="lazy" />
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .cta-wrapper {
+    margin-top: 48px;
+    margin-bottom: 48px;
+  }
+
+  .cta-full-bleed {
+    margin: 0;
+  }
+
+  .cta-box {
+    padding: 36px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .cta-full-inner {
+    padding: 48px 0;
+  }
+
+  .cta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    width: 100%;
+  }
+
+  .cta-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    width: 100%;
+  }
+
+  .cta-orange {
+    background-color: var(--color-orange);
+    color: var(--color-black);
+  }
+
+  .cta-light-green {
+    background-color: var(--color-light-green);
+    color: var(--color-black);
+  }
+
+  .cta-texts {
+    max-width: 600px;
+  }
+
+  .cta-pretitle {
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .cta-title {
+    margin-bottom: 10px;
+  }
+
+  .cta-desc {
+    line-height: 1.5;
+  }
+
+  .cta-action {
+    flex-shrink: 0;
+  }
+
+  .cta-btn-inline {
+    margin-top: 20px;
+  }
+
+  .cta-with-image {
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .cta-with-image .cta-content {
+    padding: 40px;
+  }
+
+  .cta-media {
+    min-height: 280px;
+    overflow: hidden;
+  }
+
+  .cta-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 768px) {
+    .cta-box {
+      padding: 28px 24px;
+    }
+
+    .cta-row,
+    .cta-content {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .cta-with-image {
+      grid-template-columns: 1fr;
+    }
+
+    .cta-with-image .cta-content {
+      padding: 28px 24px;
+    }
+  }
+</style>

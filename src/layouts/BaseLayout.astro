@@ -1,0 +1,77 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  currentPath?: string;
+}
+
+const {
+  title = "Bicylium - Türkiye'nin Bisiklet Platformu",
+  description = "Bicylium, Türkiye'deki bağımsız bisiklet mağazalarını ve ustaları bisiklet kullanıcılarıyla buluşturan dijital ekosistem girişimidir.",
+  currentPath = Astro.url.pathname,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="bisiklet, bisiklet tamiri, yerel bisiklet dükkanı, bisiklet yedek parça, bisiklet servisi, dayanışma ekonomisi, bicylium"
+    />
+    <meta name="author" content="Bicylium" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={`https://bicylium.com${currentPath}`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/favicon.svg" />
+
+    <!-- Google Fonts: Roboto, Roboto Mono, Crimson Pro, Zen Dots -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;1,500&family=Roboto+Mono:ital,wght@0,400;0,500;1,400&family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Zen+Dots&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <Header currentPath={currentPath} />
+
+    <main>
+      <slot />
+    </main>
+
+    <Footer />
+
+    <!-- Netlify Forms Build-Time Detection Dummies -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="text" name="shopName" />
+      <input type="text" name="location" />
+      <input type="tel" name="phone" />
+      <input type="email" name="email" />
+      <input type="text" name="subject" />
+      <textarea name="message"></textarea>
+    </form>
+
+    <form name="newsletter" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="email" name="email" />
+    </form>
+
+    <script>
+      import { initI18n } from '../scripts/i18n';
+      initI18n();
+    </script>
+  </body>
+</html>

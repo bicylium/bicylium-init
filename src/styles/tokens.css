@@ -1,0 +1,51 @@
+/* Bicylium Design System Tokens (Figma Bicylium-Design-System) */
+:root {
+  /* Colors */
+  --color-red: #C00F0C;
+  --color-orange: #FFAB48;
+  --color-green: #2AC000;
+  --color-light-green: #B8F986;
+  --color-light-grey: #F5F5F5;
+  --color-mid-grey: #E6E6E6;
+  --color-dark-grey: #B3B3B3;
+  --color-text-muted: #757575;
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+  --color-surface-dark: #1E1E1E;
+  --color-border: #D9D9D9;
+
+  /* Font Families */
+  --font-sans: 'Roboto', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Roboto Mono', ui-monospace, monospace;
+  --font-serif: 'Crimson Pro', Georgia, serif;
+  --font-display: 'Zen Dots', sans-serif;
+
+  /* Typography Sizes */
+  --text-hero: 4.5rem;      /* 72px */
+  --text-page: 3rem;        /* 48px */
+  --text-subtitle: 2rem;    /* 32px */
+  --text-heading: 1.5rem;   /* 24px */
+  --text-subheading: 1.25rem; /* 20px */
+  --text-body: 1rem;        /* 16px */
+  --text-small: 0.875rem;   /* 14px */
+  --text-tag: 0.75rem;      /* 12px */
+
+  /* Layout & Spacing */
+  --container-max: 1140px;
+  --gutter: 24px;
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --transition: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --text-hero: 2.75rem;      /* 44px */
+    --text-page: 2rem;         /* 32px */
+    --text-subtitle: 1.5rem;   /* 24px */
+    --text-heading: 1.25rem;   /* 20px */
+    --text-subheading: 1.125rem; /* 18px */
+    --gutter: 20px;
+  }
+}
